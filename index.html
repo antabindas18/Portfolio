@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antabin Das | Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-hover: #1f2937;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --amber: #d29922;
+      --purple: #bc8cff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(88, 166, 255, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(188, 140, 255, 0.08), transparent 35%);
+      min-height: 100vh;
+    }
+
+    .mono {
+      font-family: 'Fira Code', monospace;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    /* Top Nav */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1rem;
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero / Terminal Card */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 3rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .terminal-bar {
+      background: #0f141b;
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot.red { background: #ff5f56; }
+    .dot.yellow { background: #ffbd2e; }
+    .dot.green { background: #27c93f; }
+
+    .terminal-title {
+      margin-left: 0.6rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-body {
+  padding: 2rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.hero-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-photo-wrap {
+  flex-shrink: 0;
+  width: 210px;
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  background: #0f141b;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+@media (max-width: 720px) {
+  .hero-body {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    padding: 1.4rem;
+  }
+
+  .hero-photo-wrap {
+    width: 170px;
+  }
+}
+    .prompt-line {
+      color: var(--green);
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      height: 1.05em;
+      background: var(--accent);
+      vertical-align: middle;
+      margin-left: 4px;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 620px;
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0d1117;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text);
+    }
+
+    .section-title span {
+      color: var(--purple);
+    }
+
+    /* Info Grid (Education & Skills) */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.35rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .edu-item + .edu-item {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .edu-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .edu-school {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+    .map-link {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(88, 166, 255, 0.5);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.map-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+    .edu-loc {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .skill-group + .skill-group {
+      margin-top: 1.1rem;
+    }
+
+    .skill-group h3 {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.55rem;
+      font-weight: 500;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(88, 166, 255, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(88, 166, 255, 0.25);
+    }
+
+    .tag.web {
+      background: rgba(63, 185, 80, 0.1);
+      color: var(--green);
+      border-color: rgba(63, 185, 80, 0.25);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .project-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge.done {
+      background: rgba(63, 185, 80, 0.15);
+      color: var(--green);
+      border: 1px solid rgba(63, 185, 80, 0.35);
+    }
+
+    .badge.wip {
+      background: rgba(210, 153, 34, 0.15);
+      color: var(--amber);
+      border: 1px solid rgba(210, 153, 34, 0.35);
+    }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-tech {
+      font-size: 0.78rem;
+      color: var(--purple);
+    }
+    .project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.project-link {
+  font-size: 0.78rem;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid rgba(88, 166, 255, 0.35);
+  background: rgba(88, 166, 255, 0.08);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.project-link:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0d1117;
+}
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .thanks {
+      margin-top: 0.35rem;
+      color: var(--green);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero-body {
+        padding: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="#" class="brand mono"><antabin<span>/</span>></a>
+      <ul class="nav-links mono">
+        <li><a href="#about">about</a></li>
+        <li><a href="#skills">skills</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero Section -->
+   <header class="hero" id="about">
+  <div class="terminal-bar">
+    <span class="dot red"></span>
+    <span class="dot yellow"></span>
+    <span class="dot green"></span>
+    <span class="terminal-title mono">antabin@dev:~/portfolio</span>
+  </div>
+
+  <div class="hero-body">
+    <div class="hero-text">
+      <div class="prompt-line mono">$ whoami</div>
+      <h1>Hi, I'm Antabin Das<span class="cursor"></span></h1>
+      <p>
+        Developer and student from West Bengal building web applications, interactive browser games, and AI tooling. Always learning, shipping, and experimenting with code.
+      </p>
+      <div class="hero-actions">
+        <a href="https://github.com/antabindas18" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          View GitHub →
+        </a>
+        <a href="#contact" class="btn btn-secondary">
+          Get in Touch
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-photo-wrap">
+      <img
+        src="https://avatars.githubusercontent.com/u/319749178?v=4"
+        alt="Antabin Das"
+        class="hero-photo"
+      />
+    </div>
+  </div>
+</header>
+    <main>
+      <!-- Education & Skills -->
+      <section id="skills">
+        <h2 class="section-title mono"><span>//</span> background & stack</h2>
+        <div class="two-col">
+          <div class="card">
+            <div class="edu-item">
+              <div class="edu-label mono">Graduation</div>
+              <div class="edu-school">
+                <a
+      href="https://www.google.com/maps/search/?api=1&query=St.+Xavier%27s+University+Kolkata+West+Bengal+India"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="map-link"
+    >
+      St. Xavier's University ↗
+    </a>
+              </div>
+              <div class="edu-loc">Kolkata, West Bengal, India</div>
+            </div>
+            <div class="edu-item">
+              <div class="edu-label mono">Schooling</div>
+              <div class="edu-school">
+                <a
+      href="https://www.google.com/maps/search/?api=1&query=St.+Aloysius%27+Orphanage+and+School+Howrah+West+Bengal+India"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="map-link"
+    >
+      St. Aloysius' Orphanage and School ↗
+    </a>
+              </div>
+              <div class="edu-loc">Howrah, West Bengal, India</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="skill-group">
+              <h3 class="mono">Programming Languages</h3>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">Java</span>
+                <span class="tag">C</span>
+                <span class="tag">JavaScript</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h3 class="mono">Web Development</h3>
+              <div class="tags">
+                <span class="tag web">HTML</span>
+                <span class="tag web">CSS</span>
+                <span class="tag web">MySQL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects">
+        <h2 class="section-title mono"><span>//</span> projects</h2>
+        <div class="projects-grid">
+          <article class="card project-card">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">Portfolio Website</h3>
+                <span class="badge done">Built</span>
+              </div>
+              <p class="project-desc">
+                Personal developer portfolio website showcasing my projects, background, and technical stack.
+              </p>
+            </div>
+            <div class="project-tech mono">HTML · CSS · JavaScript
+              <a
+              href="/index.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-link  mono"
+              >
+              PORTFOLIO ↗
+            </a>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">CanteenX</h3>
+                <span class="badge done">Built</span>
+              </div>
+              <p class="project-desc">
+                Developed a prototype for university canteen management system for streamlining orders and database tracking.
+              </p>
+            </div>
+            <div class="project-tech mono">HTML · CSS · JavaScript · MySQL
+                <a
+        href="https://catex.vercel.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="project-link mono"
+      >
+        CANTEEN-X ↗
+      </a>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">Midnight Tea Shop</h3>
+                <span class="badge done">Built</span>
+              </div>
+              <p class="project-desc">
+                A beginner-friendly browser webgame built to explore interactive gameplay and front-end logic.
+              </p>
+            </div>
+            <div class="project-tech mono">HTML · CSS · JavaScript
+              <a
+              href="https://antabindas18.github.io/The-Midnight-Tea-Shop/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-link mono"
+              >
+               MIDNIGHT-TEA-SHOP ↗
+            </a>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">Leash OS</h3>
+                <span class="badge wip">In Progress</span>
+              </div>
+              <p class="project-desc">
+                AI agent checking database designed to ensure policy estimation, tool proxy control, data security, privacy, and audit workflows.
+              </p>
+            </div>
+            <div class="project-tech mono">AI Agents · Security </div>
+          </article>
+
+          <article class="card project-card">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">Rater Diary</h3>
+                <span class="badge wip">In Progress</span>
+              </div>
+              <p class="project-desc">
+                A Tap & Click webgame delivering a thrilling investigation experience as a Bengali ghost investigator.
+              </p>
+            </div>
+            <div class="project-tech mono">HTML · CSS · JavaScript </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+      <p>
+        For web development inquiries, reach out at
+        <a href="tel:+918420319673" class="mono">+91 8420319673</a>
+      </p>
+      <p>
+       
+      <p class="thanks mono"> Thank you for visiting! </p>
+    </footer>
+  </div>
+</body>
+</html>
